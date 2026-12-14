@@ -1,7 +1,8 @@
 #!/bin/bash
 # Link the [sp5ui] Klipper module into ~/klipper/klippy/extras and hide it
-# from git, so Mainsail/Moonraker still sees a clean Klipper install and
-# updates keep working. Safe to re-run (e.g. after a Klipper reinstall).
+# from git, so Moonraker's update manager still sees a clean Klipper install
+# and updates keep working. (Klipper itself still adds "-dirty" to its version,
+# as it does for every add-on in klippy/extras.) Safe to re-run.
 set -euo pipefail
 ADDON="$(cd "$(dirname "$0")" && pwd)"
 KLIPPER="${KLIPPER:-$HOME/klipper}"

@@ -121,6 +121,11 @@ link from git, so Klipper updates keep working:
 ~/sp5ui/install-host-module.sh
 ```
 
+Klipper will now report its version with `-dirty` added (and `Untracked files:
+klippy/extras/sp5ui` in `klippy.log`). That's expected: Klipper marks every add-on module this
+way so bug reports show it. Mainsail's update manager still sees a clean Klipper and updates
+normally.
+
 **5. Add `[sp5ui]` to `printer.cfg`.** Also remove (or comment out) anything that uses the
 screen's pins. Many Robin Nano configs hold the screen off like this:
 
