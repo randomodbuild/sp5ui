@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tools/check.sh)",
+      "Bash(./tools/check.sh)",
+      "Bash(python3 tools/test_host.py)",
+      "Bash(python3 tools/test_ui_redraw.py)",
+      "Bash(python3 tools/mockups.py:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

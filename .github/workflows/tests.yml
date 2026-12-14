@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'   # weekly, to catch Klipper changes that break the build
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: tools/check.sh
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        klipper: [v0.14.0, master]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Get official Klipper (${{ matrix.klipper }})
+        run: |
+          git clone -q https://github.com/Klipper3d/klipper.git "$HOME/klipper"
+          git -C "$HOME/klipper" checkout -q ${{ matrix.klipper }}
+      - name: Build Robin_nano35.bin
+        run: OUTDIR="$RUNNER_TEMP/firmware" ./build-firmware.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Robin_nano35-klipper-${{ matrix.klipper }}
+          path: ${{ runner.temp }}/firmware/Robin_nano35.bin

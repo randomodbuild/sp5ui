@@ -1,0 +1,15 @@
+# build output
+build/
+firmware-out/
+__pycache__/
+*.pyc
+
+# test output (tools/test_host.py, tools/test_ui_redraw.py)
+mockups/test_*.png
+mockups/redraw_fail_*.png
+
+# local only
+CLAUDE.local.md
+.claude/settings.local.json
+old-hbtft/
+.DS_Store
